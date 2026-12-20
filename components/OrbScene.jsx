@@ -11,6 +11,8 @@ let initialized = false;
 
 const normalRotationSpeed = 0.005;    
 const slowRotationSpeed = 0.0005;     
+// Resting spin speed at home size. Lower = slower. (Dragging still uses normalRotationSpeed.)
+const idleRotationSpeed = 0.003;
 const minScale = 1;                   
 const maxScale = 10;                  
 
@@ -508,7 +510,7 @@ export default function OrbScene() {
         1
       );
 
-      return normalRotationSpeed + (slowRotationSpeed - normalRotationSpeed) * ratio;
+      return idleRotationSpeed + (slowRotationSpeed - idleRotationSpeed) * ratio;
     }
 
     function rotateOrb(){

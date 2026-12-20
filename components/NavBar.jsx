@@ -9,9 +9,14 @@ export default function NavBar() {
     import("bootstrap/dist/js/bootstrap.bundle.min.js");
   }, []);
   return (
-    <nav className="navbar navbar-top navbar-expand-lg navbar-dark bg-dark">
+    <nav className="navbar navbar-top navbar-expand-lg navbar-dark site-nav">
       <div className="container-fluid">
-        <Link href="/" className="navbar-brand">
+        <Link
+          href="/"
+          className={`navbar-brand nav-brand ${pathname === "/" ? "nav-brand-hidden" : ""}`}
+          tabIndex={pathname === "/" ? -1 : undefined}
+          aria-hidden={pathname === "/" ? true : undefined}
+        >
           Max Zhou
         </Link>
 

@@ -264,3 +264,716 @@ body {
 .image-carousel-item.fading-in {
   opacity: 1;
 }
+
+/* ---------- Project tag bubbles (clickable) ---------- */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.75rem 0;
+}
+
+/* Tags are <button>s, so reset the default button look first */
+.tag {
+  display: inline-flex;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid #555;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.tag:hover {
+  transform: translateY(-1px);
+  border-color: #aaa;
+}
+
+.tag.active {
+  border-color: aqua;
+  box-shadow: 0 0 0 2px rgba(0, 255, 255, 0.45);
+}
+
+.tag-label {
+  padding: 0.3rem 0.6rem 0.3rem 0.8rem;
+  background-color: #2a2a2a;
+  color: #aaa;
+  font-weight: 600;
+}
+
+.tag-value {
+  padding: 0.3rem 0.8rem 0.3rem 0.6rem;
+  background-color: #4a4a4a;
+  color: #fff;
+}
+
+.tag-engine .tag-value   { background-color: #6b2d6e; }
+.tag-language .tag-value { background-color: #1f5f6b; }
+
+/* Roles have no label half, so give the value even padding */
+.tag-roles .tag-value {
+  padding: 0.3rem 0.9rem;
+  background-color: #3b3f9c;
+}
+
+/* ---------- Toolbar (category tabs + dropdowns) ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.toolbar-selects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.toolbar-select {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid #555;
+  background-color: #2a2a2a;
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.toolbar-select:hover {
+  border-color: #aaa;
+}
+
+.toolbar-select.active {
+  border-color: aqua;
+  box-shadow: 0 0 0 2px rgba(0, 255, 255, 0.35);
+}
+
+.filter-btn:hover {
+  background-color: #4a4a4a;
+}
+
+/* Removable chips, only rendered while a tag filter is on */
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.active-chip {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid aqua;
+  background-color: rgba(0, 255, 255, 0.12);
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.active-chip:hover {
+  background-color: rgba(0, 255, 255, 0.25);
+}
+
+.clear-tags-btn {
+  background: none;
+  border: none;
+  color: aqua;
+  cursor: pointer;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.85rem;
+}
+
+.results-count {
+  color: #aaa;
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+/* ---------- Two-column project grid ---------- */
+/* To go back to one column, delete this block (or the .projects-grid class in page.js). */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (max-width: 1000px) {
+  .projects-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.projects-grid .project-card {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.projects-grid .project-card h2 {
+  font-size: 1.3rem;
+}
+
+/* Uniform media box so rows line up even with mixed videos and banners */
+.projects-grid .project-media {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+  background: #000;
+}
+
+.projects-grid .project-link {
+  margin-top: auto;
+}
+
+.project-meta {
+  margin: -0.5rem 0 0.9rem !important;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.project-team {
+  color: #999;
+  font-size: 0.85rem;
+}
+
+/* ---------- Card layout: media on top, text body below ---------- */
+.project-media-wrap {
+  position: relative;
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-body h2 {
+  margin-top: 0.9rem;
+}
+
+/* ---------- Featured projects ---------- */
+.project-card.featured {
+  border-color: #3dffa0;
+  box-shadow: 0 0 0 1px #3dffa0, 0 0 18px rgba(61, 255, 160, 0.28);
+}
+
+.featured-badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 2;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3dffa0, #35d4ff);
+  color: #00170d;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* On wide screens a featured card spans both columns: media left, text right.
+   Media is the same short 2:1 shape as every other card, so the row stays compact. */
+@media (min-width: 1001px) {
+  .projects-grid .project-card.featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .projects-grid .project-card.featured .project-media-wrap {
+    flex: 1.1;
+    min-width: 0;
+  }
+
+  .projects-grid .project-card.featured .project-body {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .projects-grid .project-card.featured .project-body h2 {
+    margin-top: 0;
+    font-size: 1.5rem;
+  }
+}
+
+/* ---------- Link button ---------- */
+.project-btn {
+  display: inline-block;
+  padding: 0.5rem 1.3rem;
+  border: none;
+  border-radius: 999px;
+  background-color: #4fb8ac;
+  color: #06201d;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.15s;
+}
+
+.project-btn:hover {
+  background-color: #6bcfc3;
+  transform: translateY(-1px);
+}
+
+/* ---------- Empty state ---------- */
+.empty-state {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #ccc;
+}
+
+/* ---------- Landing page ---------- */
+/* The wrapper ignores the mouse so the orb behind it stays playable;
+   only the cards and the button (pointer-events: auto) catch clicks. */
+.landing {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 1rem 0;
+  pointer-events: none;
+}
+
+.landing-hero {
+  text-align: center;
+}
+
+.landing-name {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #3dffa0, #35d4ff 55%, #c77dff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.landing-role {
+  margin: 0.25rem 0 0;
+  font-size: clamp(0.95rem, 2vw, 1.4rem);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #d8d8e8;
+}
+
+.landing-featured {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.landing-featured-label {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #3dffa0;
+}
+
+.landing-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.landing-card {
+  pointer-events: auto;
+  display: flex;
+  gap: 0.9rem;
+  align-items: stretch;
+  padding: 0.6rem;
+  border-radius: 10px;
+  border: 1px solid rgba(61, 255, 160, 0.45);
+  background-color: rgba(18, 8, 28, 0.72);
+  backdrop-filter: blur(6px);
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+
+.landing-card:hover,
+.landing-card:focus-visible {
+  border-color: #3dffa0;
+  box-shadow: 0 0 16px rgba(61, 255, 160, 0.3);
+  transform: translateY(-2px);
+  color: inherit;
+}
+
+.landing-card-media {
+  flex: 0 0 40%;
+  aspect-ratio: 2 / 1;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #000;
+}
+
+.landing-card-media video,
+.landing-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.landing-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.landing-card-body h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.landing-card-details {
+  margin: 0.15rem 0 0.4rem;
+  font-size: 0.8rem;
+  color: #8be9c4;
+}
+
+.landing-card-desc {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: #ccc;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.landing-card-more {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #3dffa0;
+}
+
+.landing-cta {
+  pointer-events: auto;
+}
+
+/* Phones: stack the cards and let the page scroll */
+@media (max-width: 700px) {
+  .landing {
+    overflow-y: auto;
+    pointer-events: auto;
+    justify-content: flex-start;
+    gap: 1.5rem;
+  }
+
+  .landing-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Layer that holds the landing page (see ContentContainer.jsx) ---------- */
+/* Sits above the orb canvas (z-index 20) but ignores the mouse, so the orb
+   can still be dragged. The cards and button turn pointer-events back on. */
+.landing-layer {
+  position: fixed;
+  top: 56px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  box-sizing: border-box;
+  padding-bottom: 2rem;
+  pointer-events: none;
+  animation: landing-in 1s ease 0.3s both;
+}
+
+@keyframes landing-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---------- Landing page: wide screens put the orb in the middle ---------- */
+/* Name + title on the left, featured projects on the right, orb in between.
+   --orb-gap is the width kept clear for the orb (it scales with window height).
+   If you shrink the orb (minScale in OrbScene.jsx), lower this too, e.g. 56vh. */
+@media (min-width: 1100px) and (min-aspect-ratio: 4/3) {
+  .landing {
+    --orb-gap: 66vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--orb-gap) minmax(0, 1fr);
+    justify-content: stretch;
+    align-items: center;
+    padding: 0 clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .landing-hero {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    text-align: left;
+  }
+
+  .landing-role {
+    font-size: clamp(0.9rem, 1.3vw, 1.2rem);
+    letter-spacing: 0.25em;
+  }
+
+  .landing-featured {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    align-items: stretch;
+    width: 100%;
+    max-width: 620px;
+  }
+
+  .landing-featured-label {
+    text-align: left;
+  }
+
+  .landing-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .landing-cta {
+    align-self: flex-start;
+  }
+}
+
+/* ---------- Landing: left-side button + bigger cards on wide screens ---------- */
+.landing-hero-actions {
+  display: none;
+  margin-top: 1.25rem;
+}
+
+.landing-btn-outline {
+  pointer-events: auto;
+  display: inline-block;
+  padding: 0.5rem 1.3rem;
+  border: 1px solid #3dffa0;
+  border-radius: 999px;
+  background-color: transparent;
+  color: #3dffa0;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+
+.landing-btn-outline:hover {
+  background-color: rgba(61, 255, 160, 0.14);
+  box-shadow: 0 0 14px rgba(61, 255, 160, 0.3);
+  color: #3dffa0;
+  transform: translateY(-1px);
+}
+
+@media (min-width: 1100px) and (min-aspect-ratio: 4/3) {
+  .landing-hero-actions {
+    display: block;
+  }
+
+  .landing-cards {
+    gap: 1.25rem;
+  }
+
+  .landing-card {
+    padding: 0.8rem;
+    gap: 1.1rem;
+  }
+
+  .landing-card-media {
+    flex: 0 0 44%;
+    aspect-ratio: 16 / 10;
+  }
+
+  .landing-card-body h3 {
+    font-size: 1.35rem;
+  }
+
+  .landing-card-details {
+    font-size: 0.9rem;
+  }
+
+  .landing-card-desc {
+    font-size: 0.95rem;
+    -webkit-line-clamp: 3;
+  }
+
+  .landing-card-more {
+    font-size: 0.95rem;
+  }
+
+  .landing-featured-label {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .landing-hero-actions {
+    display: block;
+  }
+}
+
+/* ---------- Navbar: glass, gradient brand, gradient underline ---------- */
+.site-nav {
+  background-color: rgba(16, 6, 26, 0.6);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-width: 0 0 1px;
+  border-style: solid;
+  border-image: linear-gradient(90deg, #3dffa0, #35d4ff, #c77dff) 1;
+}
+
+.site-nav .container-fluid {
+  padding-left: clamp(1rem, 3vw, 2rem);
+  padding-right: clamp(1rem, 3vw, 2rem);
+}
+
+/* Brand: gradient text, and it fades out on the home page where the hero shows your name */
+.site-nav .nav-brand {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #3dffa0, #35d4ff 55%, #c77dff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  transition: opacity 0.5s ease, transform 0.5s ease, filter 0.15s;
+}
+
+.site-nav .nav-brand:hover {
+  filter: brightness(1.2);
+}
+
+.site-nav .nav-brand-hidden {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+}
+
+/* Links: gradient underline slides in on hover and stays under the current page */
+.site-nav .navbar-nav .nav-link {
+  position: relative;
+  color: rgba(255, 255, 255, 0.7);
+  transition: color 0.2s;
+}
+
+.site-nav .navbar-nav .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #3dffa0, #35d4ff, #c77dff);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+
+.site-nav .navbar-nav .nav-link:hover,
+.site-nav .navbar-nav .nav-link:focus-visible,
+.site-nav .navbar-nav .nav-link.active {
+  color: #fff;
+}
+
+.site-nav .navbar-nav .nav-link:hover::after,
+.site-nav .navbar-nav .nav-link:focus-visible::after,
+.site-nav .navbar-nav .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Landing: balance the left side against the right ---------- */
+.landing-blurb {
+  display: none;
+}
+
+.landing-social {
+  pointer-events: auto;
+  color: #b9b9cc;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.landing-social:hover {
+  color: #3dffa0;
+}
+
+@media (max-width: 700px) {
+  .landing-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+}
+
+@media (min-width: 1100px) and (min-aspect-ratio: 4/3) {
+  .landing {
+    padding: 0 clamp(1.5rem, 5vw, 6rem);
+  }
+
+  /* Bigger name and title so the left block has real weight */
+  .landing-name {
+    font-size: clamp(3rem, 4.6vw, 7rem);
+    line-height: 1.05;
+  }
+
+  .landing-role {
+    margin-top: 0.5rem;
+    font-size: clamp(0.95rem, 1.5vw, 1.6rem);
+    letter-spacing: 0.28em;
+  }
+
+  .landing-blurb {
+    display: block;
+    max-width: 30em;
+    margin: 1.5rem 0 0;
+    font-size: clamp(0.95rem, 1.15vw, 1.2rem);
+    line-height: 1.6;
+    color: #bfbfd0;
+  }
+
+  .landing-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  /* Both main buttons a touch bigger, to match the larger left block */
+  .landing-btn-outline,
+  .landing-cta {
+    padding: 0.65rem 1.7rem;
+    font-size: 1.05rem;
+  }
+}
