@@ -977,3 +977,621 @@ body {
     font-size: 1.05rem;
   }
 }
+
+/* ---------- Placeholder for projects without media yet ---------- */
+.media-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1b0d2e, #0d2a2c);
+  font-size: 1.6rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.media-placeholder span {
+  padding: 0 1rem;
+  background: linear-gradient(90deg, #3dffa0, #35d4ff 55%, #c77dff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.projects-grid .project-media.media-placeholder {
+  background: linear-gradient(135deg, #1b0d2e, #0d2a2c);
+}
+
+/* ---------- Project card links ---------- */
+.project-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-title-link:hover {
+  color: #3dffa0;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+@media (min-width: 1001px) {
+  .projects-grid .project-card.featured .project-links {
+    justify-content: flex-start;
+  }
+}
+
+/* ---------- Case study pages (/projects/[slug]) ---------- */
+.case-study {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  text-align: left;
+  color: #dcdce8;
+  line-height: 1.7;
+}
+
+.case-study h2,
+.case-study h3,
+.case-study h4 {
+  text-align: left;
+}
+
+.cs-back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #8be9c4;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.cs-back:hover {
+  color: #3dffa0;
+}
+
+.cs-title {
+  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  background: linear-gradient(90deg, #3dffa0, #35d4ff 55%, #c77dff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cs-tagline {
+  margin: 0.75rem 0 1rem;
+  font-size: 1.2rem;
+  color: #e8e8f2;
+}
+
+.cs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.5rem;
+}
+
+.cs-tags .tag {
+  cursor: default;
+}
+
+.cs-tags .tag:hover {
+  transform: none;
+  border-color: #555;
+}
+
+/* Video */
+.cs-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1.75rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.cs-video iframe,
+.cs-video video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.cs-video-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 2px dashed rgba(61, 255, 160, 0.45);
+  background: linear-gradient(135deg, rgba(27, 13, 46, 0.9), rgba(13, 42, 44, 0.9));
+  color: #8be9c4;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.cs-video-play {
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+/* At a glance */
+.cs-glance {
+  margin-bottom: 1.75rem;
+  padding: 1.25rem 1.4rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 3px solid #3dffa0;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cs-summary {
+  margin: 0 0 1.1rem;
+  font-size: 1.05rem;
+}
+
+.cs-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.9rem 1.5rem;
+  margin: 0;
+}
+
+.cs-fact dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #3dffa0;
+}
+
+.cs-fact dd {
+  margin: 0.1rem 0 0;
+  line-height: 1.4;
+}
+
+/* Highlights */
+.cs-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.cs-highlight {
+  padding: 1rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cs-highlight h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.cs-highlight p {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: #c9c9d8;
+}
+
+/* My role */
+.cs-role {
+  margin-bottom: 1.5rem;
+}
+
+.cs-role h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.3rem;
+}
+
+.cs-role p {
+  margin: 0 0 0.5rem;
+}
+
+/* Jump links */
+.cs-toc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.6rem;
+  margin: 2rem 0 0.5rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.9rem;
+}
+
+.cs-toc span {
+  color: #aaa;
+}
+
+.cs-toc a {
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid #555;
+  color: #dcdce8;
+  text-decoration: none;
+}
+
+.cs-toc a:hover {
+  border-color: #3dffa0;
+  color: #3dffa0;
+}
+
+/* Sections */
+.cs-section {
+  scroll-margin-top: 1rem;
+  margin-top: 2.5rem;
+}
+
+.cs-section h2 {
+  margin: 0 0 1rem;
+  padding-bottom: 0.45rem;
+  font-size: 1.75rem;
+  color: #fff;
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, #3dffa0, #35d4ff, transparent) 1;
+}
+
+.cs-section h3 {
+  margin: 1.75rem 0 0.5rem;
+  font-size: 1.2rem;
+  color: #8be9c4;
+}
+
+.cs-section p {
+  margin: 0 0 1rem;
+}
+
+.cs-list {
+  margin: 0 0 1.1rem;
+  padding-left: 1.2rem;
+}
+
+.cs-list li {
+  margin-bottom: 0.55rem;
+}
+
+.cs-list strong {
+  color: #fff;
+}
+
+/* Table */
+.cs-table-wrap {
+  overflow-x: auto;
+  margin: 0.5rem 0 1.25rem;
+}
+
+.cs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.cs-table th,
+.cs-table td {
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: left;
+}
+
+.cs-table thead th {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3dffa0;
+  border-bottom: 2px solid rgba(61, 255, 160, 0.4);
+}
+
+.cs-table tbody th {
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Callout */
+.cs-callout {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  border-left: 3px solid #35d4ff;
+  background: rgba(53, 212, 255, 0.08);
+}
+
+.cs-callout strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #35d4ff;
+}
+
+.cs-callout p {
+  margin: 0 !important;
+}
+
+/* Figures */
+.cs-figure {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cs-figure img,
+.cs-diagram {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.cs-diagram {
+  color: #d8d8e8;
+}
+
+.cs-figure figcaption {
+  margin-top: 0.8rem;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: #b4b4c6;
+}
+
+/* Two-column lists */
+.cs-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.cs-col {
+  padding: 1rem 1.2rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cs-col h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: #3dffa0;
+}
+
+.cs-col ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.cs-col li {
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+/* Read more + credits */
+.cs-docs,
+.cs-credits {
+  margin-top: 2.5rem;
+}
+
+.cs-docs h2,
+.cs-credits h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.3rem;
+  color: #fff;
+}
+
+.cs-doc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cs-credits dl {
+  margin: 0;
+}
+
+.cs-credits dl div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cs-credits dt {
+  min-width: 10rem;
+  color: #3dffa0;
+  font-weight: 600;
+}
+
+.cs-credits dd {
+  margin: 0;
+}
+
+.cs-footer {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+/* ---------- Case study: outcome + stats ---------- */
+.cs-outcome {
+  margin-bottom: 1.75rem;
+}
+
+.cs-outcome h2 {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+  color: #fff;
+}
+
+.cs-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.cs-stat {
+  padding: 1rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(61, 255, 160, 0.35);
+  background: rgba(61, 255, 160, 0.06);
+  text-align: center;
+}
+
+.cs-stat-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  background: linear-gradient(90deg, #3dffa0, #35d4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cs-stat-label {
+  margin-top: 0.3rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: #c9c9d8;
+}
+
+.cs-outcome p {
+  margin: 0 0 1rem;
+}
+
+/* ---------- Round of tweaks: wider project pages, centered buttons, 3-across facts ---------- */
+
+/* Thinner side margins on /projects and the case study pages */
+.projects-scroll-pane.wide {
+  width: 92%;
+  max-width: 1500px;
+}
+
+.case-study {
+  max-width: 1000px;
+}
+
+/* Keep the case-study button centered like the rest of the card text (was left-aligned on featured cards) */
+@media (min-width: 1001px) {
+  .projects-grid .project-card.featured .project-links {
+    justify-content: center;
+  }
+}
+
+/* Facts: two rows of three */
+.cs-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 700px) {
+  .cs-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* "Under the hood" section, styled like Outcome */
+.cs-highlights-section {
+  margin-bottom: 1.75rem;
+}
+
+.cs-highlights-section h2 {
+  margin: 0 0 1rem;
+  font-size: 1.75rem;
+  color: #fff;
+}
+
+.cs-highlights-section .cs-highlights {
+  margin-bottom: 0;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.cs-highlights-section .cs-highlight {
+  padding: 1.1rem 1.2rem 1.2rem;
+  border: 1px solid rgba(53, 212, 255, 0.3);
+  border-top: 3px solid #35d4ff;
+  background: rgba(53, 212, 255, 0.06);
+}
+
+.cs-highlight-num {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  background: linear-gradient(90deg, #3dffa0, #35d4ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cs-highlights-section .cs-highlight h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+}
+
+/* ---------- Page transitions ---------- */
+/* The gray pane stays put between pages; only the content inside it fades.
+   ContentContainer.jsx adds .leaving, waits ~250ms, then navigates. */
+.page-fade {
+  animation: page-in 0.4s ease;
+}
+
+.page-fade.leaving {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+@keyframes page-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Going to the home page: fade the whole gray container (pane included) */
+.content-container.fade-in.leaving-home {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+/* Leaving the home page: fade the landing content out */
+.landing-layer.leaving {
+  animation: landing-out 0.25s ease forwards;
+}
+
+@keyframes landing-out {
+  to { opacity: 0; }
+}
+
+/* Smoothly resize the pane when it changes width (e.g. About -> Projects) */
+.projects-scroll-pane {
+  transition: width 0.4s ease, max-width 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-fade,
+  .landing-layer.leaving {
+    animation: none;
+  }
+}
+
+/* A page that is already fading out shouldn't also play its fade-in */
+.page-fade.leaving {
+  animation: none;
+}

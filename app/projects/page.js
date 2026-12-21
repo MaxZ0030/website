@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import "../globals.css";
 import { projects } from "./projects-data";
 
@@ -205,7 +206,9 @@ export default function ProjectsPage() {
       {/* --- Project Cards (2 columns on wide screens, see .projects-grid in CSS) --- */}
       <div className="projects-grid">
         {sortedProjects.map((proj) => {
-          const meta = [formatDate(proj.date), proj.event].filter(Boolean).join(" · ");
+          const meta = [proj.dateLabel || formatDate(proj.date), proj.event]
+            .filter(Boolean)
+            .join(" · ");
           return (
             <div
               key={proj.id}
@@ -246,14 +249,27 @@ export default function ProjectsPage() {
                   <img
                     src={proj.image}
                     alt={proj.title}
-                    loading="lazy"
                     className="project-media"
                   />
+                )}
+
+                {!proj.youtube && !proj.video && !proj.image && (
+                  <div className="project-media media-placeholder">
+                    <span>{proj.title}</span>
+                  </div>
                 )}
               </div>
 
               <div className="project-body">
-                <h2>{proj.title}</h2>
+                <h2>
+                  {proj.slug ? (
+                    <Link href={`/projects/${proj.slug}`} className="project-title-link">
+                      {proj.title}
+                    </Link>
+                  ) : (
+                    proj.title
+                  )}
+                </h2>
                 {meta && <p className="project-meta">{meta}</p>}
 
                 {/* --- Clickable tag bubbles --- */}
@@ -284,17 +300,24 @@ export default function ProjectsPage() {
                   <p className="project-team">With {proj.team.join(", ")}</p>
                 )}
 
-                {proj.link && (
-                  <p className="project-link">
-                    <a
-                      href={proj.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-btn"
-                    >
-                      {proj.linkLabel || "Play on itch.io"} ↗
-                    </a>
-                  </p>
+                {(proj.slug || proj.link) && (
+                  <div className="project-links">
+                    {proj.slug && (
+                      <Link href={`/projects/${proj.slug}`} className="project-btn">
+                        Read the case study
+                      </Link>
+                    )}
+                    {proj.link && (
+                      <a
+                        href={proj.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={proj.slug ? "landing-btn-outline" : "project-btn"}
+                      >
+                        {proj.linkLabel || "Play on itch.io"}
+                      </a>
+                    )}
+                  </div>
                 )}
               </div>
             </div>

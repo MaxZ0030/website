@@ -19,7 +19,7 @@ function FeaturedCard({ project }) {
 
   return (
     <Link
-      href="/projects"
+      href={project.slug ? `/projects/${project.slug}` : "/projects"}
       className="landing-card"
       onMouseEnter={play}
       onMouseLeave={stop}
@@ -37,8 +37,12 @@ function FeaturedCard({ project }) {
             playsInline
             preload="metadata"
           />
-        ) : (
+        ) : project.image ? (
           <img src={project.image} alt={project.title} loading="lazy" />
+        ) : (
+          <div className="media-placeholder">
+            <span>{project.title}</span>
+          </div>
         )}
       </div>
 
@@ -46,7 +50,9 @@ function FeaturedCard({ project }) {
         <h3>{project.title}</h3>
         {details && <p className="landing-card-details">{details}</p>}
         <p className="landing-card-desc">{project.description}</p>
-        <span className="landing-card-more">View project →</span>
+        <span className="landing-card-more">
+          {project.slug ? "Read the case study" : "View project"}
+        </span>
       </div>
     </Link>
   );
@@ -68,10 +74,14 @@ export default function HomePage() {
           <Link href="/about" className="landing-btn-outline">
             About Me
           </Link>
-          <Link href="https://www.linkedin.com/in/maxzhouece/" target="_blank" className="landing-btn-outline">
+          <a
+            href="https://www.linkedin.com/in/maxzhouece/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="landing-social"
+          >
             LinkedIn
-          </Link>
-          
+          </a>
         </div>
       </header>
 
@@ -85,7 +95,7 @@ export default function HomePage() {
           ))}
         </div>
         <Link href="/projects" className="project-btn landing-cta">
-          See all projects →
+          See all projects
         </Link>
       </section>
     </main>

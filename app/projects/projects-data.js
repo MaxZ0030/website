@@ -2,17 +2,36 @@
 // Used by the Projects page (app/projects/page.js) and the landing page (app/page.js).
 // How to add a project:
 //  - date:     "YYYY-MM" or "YYYY" (used for sorting AND shown on the card)
+//  - dateLabel: optional text to show instead, e.g. "Spring 2026"
 //  - featured: true to highlight it
+//  - slug:     only for featured projects that have a case-study page
+//              (content goes in app/projects/case-studies/, registered in its index.js)
 //  - link:     optional; the button only shows up if there is one
 //  - linkLabel: optional button text (defaults to "Play on itch.io")
 //  - poster:   optional still image shown before a video plays
 export const projects = [
   {
+    id: 13,
+    title: "Liminal",
+    slug: "liminal", // has a case-study page at /projects/liminal
+    date: "2026", // used for sorting
+    dateLabel: "Spring 2026", // shown on the card instead of the raw date
+    event: "CMU ETC",
+    featured: true,
+    engine: "Unity",
+    language: "C#",
+    roles: ["Programmer", "Producer"],
+    team: ["Max Zhou", "Moe Aguilar", "Autumn Chan", "Fay Li", "Ben Morris", "Max Zhang"],
+    description:
+      "A 15-minute multi-room mixed reality experience for Meta Quest 3, played across the ETC's third floor. Built for Jesse Schell of Schell Games.",
+    // image: "/assets/LiminalThumb.png", // TODO: add a thumbnail (or a `video`) for the card
+    category: "School Projects",
+  },
+  {
     id: 12,
     title: "Moooove It!",
     date: "2025-11",
     event: "Building Virtual Worlds",
-    featured: true,
     engine: "Unity",
     language: "C#",
     roles: ["Producer", "Programmer"],
@@ -69,7 +88,6 @@ export const projects = [
     title: "Cosmic Fruit Loops",
     date: "2025-08",
     event: "GMTK 2025",
-    featured: true,
     engine: "Godot",
     language: "GDScript", // TODO: confirm (GDScript or C#?)
     roles: ["Programmer"],
