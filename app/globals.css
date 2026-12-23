@@ -1479,14 +1479,15 @@ body {
 
 /* ---------- Round of tweaks: wider project pages, centered buttons, 3-across facts ---------- */
 
-/* Thinner side margins on /projects and the case study pages */
-.projects-scroll-pane.wide {
-  width: 92%;
-  max-width: 1500px;
+/* One pane size for EVERY page, so nothing resizes when you move between pages */
+.projects-scroll-pane {
+  width: 60%;
+  max-width: 1600px;
 }
 
+/* Case study article: use more of the pane (less empty margin) */
 .case-study {
-  max-width: 1000px;
+  max-width: 1240px;
 }
 
 /* Keep the case-study button centered like the rest of the card text (was left-aligned on featured cards) */
@@ -1594,4 +1595,268 @@ body {
 /* A page that is already fading out shouldn't also play its fade-in */
 .page-fade.leaving {
   animation: none;
+}
+
+/* ---------- Case study: rolling media header ---------- */
+.cs-carousel {
+  margin-bottom: 1.75rem;
+}
+
+.cs-carousel-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #000;
+  outline: none;
+}
+
+.cs-carousel-stage:focus-visible {
+  box-shadow: 0 0 0 2px #3dffa0;
+}
+
+.cs-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.cs-slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.cs-slide video,
+.cs-slide iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+  background: #000;
+}
+
+/* A blurred copy of each image fills the empty bars around it */
+.cs-slide-bg {
+  position: absolute;
+  inset: -24px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(24px) brightness(0.55);
+}
+
+.cs-slide-img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cs-slide-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2rem 1rem 0.8rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+  color: #fff;
+  font-size: 0.98rem;
+  text-align: center;
+}
+
+.cs-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-top: -1.3rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(16, 6, 26, 0.6);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+
+.cs-carousel-stage:hover .cs-nav,
+.cs-nav:focus-visible {
+  opacity: 1;
+}
+
+.cs-nav:hover {
+  background: rgba(61, 255, 160, 0.35);
+}
+
+.cs-nav-prev {
+  left: 0.75rem;
+}
+
+.cs-nav-next {
+  right: 0.75rem;
+}
+
+.cs-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+
+.cs-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #555;
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+.cs-dot:hover {
+  background: #888;
+}
+
+.cs-dot.active {
+  width: 24px;
+  background: linear-gradient(90deg, #3dffa0, #35d4ff);
+}
+
+/* ---------- Case study: article images ---------- */
+.cs-figure .cs-photo {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.cs-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.8rem;
+}
+
+.cs-pair-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.cs-pair-label {
+  align-self: flex-start;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(61, 255, 160, 0.45);
+  background: rgba(61, 255, 160, 0.08);
+  color: #8be9c4;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cs-section h4 {
+  margin: 1.6rem 0 0.4rem;
+  font-size: 1.1rem;
+  color: #fff;
+  text-align: left;
+}
+
+.cs-contrib h2 {
+  margin-bottom: 1rem;
+}
+
+/* ---------- Carousel arrows: perfectly centered ---------- */
+.cs-nav {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  margin-top: 0;
+  transform: translateY(-50%);
+}
+
+.cs-nav svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- "What I worked on": gradient subheadings instead of numbers ---------- */
+.cs-highlights-section .cs-highlight h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  background: linear-gradient(90deg, #3dffa0, #35d4ff 55%, #c77dff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Projects page: bigger left/right margins inside the pane ---------- */
+/* Change the 14% / 12rem here to adjust the side margins of the whole projects page
+   (bigger % = thicker margins; the rem value is the most it will ever grow to) */
+.projects-page {
+  padding: 0 clamp(3rem, 14%, 12rem);
+}
+
+/* ---------- Case study: team row spans the full width ---------- */
+.cs-fact-wide {
+  grid-column: 1 / -1;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- Case study: single photos take ~60% of the width (carousel stays full width) ---------- */
+.cs-figure-single {
+  width: 60%;
+  margin: 1.5rem auto;
+}
+
+.cs-figure-dark {
+  background: #120d1a;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 800px) {
+  .cs-figure-single {
+    width: 100%;
+  }
+}
+
+/* ---------- Landing cards: poster (logo) shows until you hover and the video plays ---------- */
+.landing-card-media {
+  position: relative;
+}
+
+.landing-card-media .landing-card-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.landing-card-media.playing .landing-card-poster {
+  opacity: 0;
 }

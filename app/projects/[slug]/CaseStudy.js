@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MediaCarousel from "./MediaCarousel";
 
 const toArray = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 
@@ -30,38 +31,38 @@ function SightlineDiagram() {
   );
 }
 
-/* ---------- Video slot ---------- */
-function VideoSlot({ media, title }) {
-  const { youtube, video, poster } = media || {};
+/* ---------- Header media: trailer first, then every image used in the article ---------- */
+function collectSlides(study) {
+  const slides = [];
+  const { youtube, video, poster } = study.media || {};
 
-  if (youtube) {
-    return (
-      <div className="cs-video">
-        <iframe
-          src={youtube}
-          title={`${title} video`}
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        />
-      </div>
-    );
-  }
+  if (youtube) slides.push({ type: "youtube", src: youtube, caption: "Trailer" });
+  else if (video) slides.push({ type: "video", src: video, poster, caption: "Trailer" });
 
-  if (video) {
-    return (
-      <div className="cs-video">
-        <video src={video} poster={poster || undefined} controls preload="metadata" playsInline />
-      </div>
-    );
-  }
-
-  return (
-    <div className="cs-video cs-video-empty">
-      <span className="cs-video-play">▶</span>
-      <span>Gameplay video coming soon</span>
-    </div>
+  study.sections.forEach((section) =>
+    section.blocks.forEach((block) => {
+      if (block.type === "image" && block.carousel !== false) {
+        slides.push({
+          type: "image",
+          src: block.src,
+          alt: block.alt,
+          caption: block.short || block.caption,
+        });
+      }
+      if (block.type === "images" && block.carousel !== false) {
+        block.items.forEach((item) =>
+          slides.push({
+            type: "image",
+            src: item.src,
+            alt: item.alt,
+            caption: item.short || block.short || block.caption,
+          })
+        );
+      }
+    })
   );
+
+  return slides;
 }
 
 /* ---------- Content blocks ---------- */
@@ -72,6 +73,9 @@ function Block({ block }) {
 
     case "h3":
       return <h3>{block.text}</h3>;
+
+    case "h4":
+      return <h4>{block.text}</h4>;
 
     case "list": {
       if (!block.items || block.items.length === 0) return null;
@@ -129,10 +133,27 @@ function Block({ block }) {
         </figure>
       );
 
+    // One picture with a caption
     case "image":
       return (
+        <figure className={block.dark ? "cs-figure cs-figure-single cs-figure-dark" : "cs-figure cs-figure-single"}>
+          <img src={block.src} alt={block.alt || ""} className="cs-photo" />
+          {block.caption && <figcaption>{block.caption}</figcaption>}
+        </figure>
+      );
+
+    // Two (or more) pictures side by side, e.g. before / after
+    case "images":
+      return (
         <figure className="cs-figure">
-          <img src={block.src} alt={block.alt || ""} loading="lazy" />
+          <div className="cs-pair">
+            {block.items.map((item) => (
+              <div key={item.src} className="cs-pair-item">
+                <img src={item.src} alt={item.alt || ""} className="cs-photo" />
+                {item.label && <span className="cs-pair-label">{item.label}</span>}
+              </div>
+            ))}
+          </div>
           {block.caption && <figcaption>{block.caption}</figcaption>}
         </figure>
       );
@@ -167,12 +188,12 @@ export default function CaseStudy({ study, project }) {
     toArray(project.roles).forEach((v) => tags.push({ kind: "roles", value: v }));
   }
 
-  const roleBullets = study.myRole?.bullets || [];
+  const slides = collectSlides(study);
 
   return (
     <article className="case-study">
       <Link href="/projects" className="cs-back">
-        All projects
+        ← All projects
       </Link>
 
       {/* --- Hero --- */}
@@ -192,14 +213,22 @@ export default function CaseStudy({ study, project }) {
         )}
       </header>
 
-      <VideoSlot media={study.media} title={study.title} />
+      {/* --- Rolling media header (trailer + article images) --- */}
+      {slides.length > 0 ? (
+        <MediaCarousel slides={slides} title={study.title} />
+      ) : (
+        <div className="cs-video cs-video-empty">
+          <span className="cs-video-play">▶</span>
+          <span>Gameplay video coming soon</span>
+        </div>
+      )}
 
       {/* --- At a glance --- */}
       <section className="cs-glance" aria-label="At a glance">
         <p className="cs-summary">{study.summary}</p>
         <dl className="cs-facts">
           {study.facts.map((f) => (
-            <div key={f.label} className="cs-fact">
+            <div key={f.label} className={f.wide ? "cs-fact cs-fact-wide" : "cs-fact"}>
               <dt>{f.label}</dt>
               <dd>{f.value}</dd>
             </div>
@@ -207,14 +236,13 @@ export default function CaseStudy({ study, project }) {
         </dl>
       </section>
 
-      {/* --- Under the hood (highlights) --- */}
+      {/* --- What I worked on (highlights) --- */}
       {study.highlights && (
-        <section className="cs-highlights-section" aria-label={study.highlightsHeading || "Under the hood"}>
-          <h2>{study.highlightsHeading || "Under the hood"}</h2>
+        <section className="cs-highlights-section" aria-label={study.highlightsHeading || "What I worked on"}>
+          <h2>{study.highlightsHeading || "What I worked on"}</h2>
           <div className="cs-highlights">
-            {study.highlights.map((h, i) => (
+            {study.highlights.map((h) => (
               <div key={h.title} className="cs-highlight">
-                <span className="cs-highlight-num">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{h.title}</h3>
                 <p>{h.text}</p>
               </div>
@@ -249,21 +277,6 @@ export default function CaseStudy({ study, project }) {
         </section>
       )}
 
-      {/* --- My role --- */}
-      {study.myRole && (
-        <section className="cs-role" aria-label="My role">
-          <h2>My role</h2>
-          <p>{study.myRole.summary}</p>
-          {roleBullets.length > 0 && (
-            <ul className="cs-list">
-              {roleBullets.map((b, i) => (
-                <li key={i}>{b}</li>
-              ))}
-            </ul>
-          )}
-        </section>
-      )}
-
       {/* --- Jump links --- */}
       <nav className="cs-toc" aria-label="On this page">
         <span>Jump to:</span>
@@ -284,7 +297,20 @@ export default function CaseStudy({ study, project }) {
         </section>
       ))}
 
-      {/* --- Documents + credits --- */}
+      {/* --- Personal contributions --- */}
+      {study.contributions && study.contributions.bullets && study.contributions.bullets.length > 0 && (
+        <section id="contributions" className="cs-section cs-contrib">
+          <h2>{study.contributions.heading || "Personal Contributions"}</h2>
+          {study.contributions.intro && <p>{study.contributions.intro}</p>}
+          <ul className="cs-list">
+            {study.contributions.bullets.map((b, i) => (
+              <li key={i}>{b}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* --- Optional downloads --- */}
       {study.documents && study.documents.length > 0 && (
         <section className="cs-docs">
           <h2>Read more</h2>
@@ -314,7 +340,7 @@ export default function CaseStudy({ study, project }) {
 
       <footer className="cs-footer">
         <Link href="/projects" className="landing-btn-outline">
-          See all projects
+          ← See all projects
         </Link>
       </footer>
     </article>

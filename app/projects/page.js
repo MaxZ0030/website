@@ -121,7 +121,7 @@ export default function ProjectsPage() {
   });
 
   return (
-    <>
+    <div className="projects-page">
       {/* --- One toolbar of pill dropdowns: Category, Engine, Language, Role ... Sort on the right --- */}
       <div className="toolbar">
         <div className="toolbar-selects">
@@ -304,7 +304,7 @@ export default function ProjectsPage() {
                   <div className="project-links">
                     {proj.slug && (
                       <Link href={`/projects/${proj.slug}`} className="project-btn">
-                        Read the case study
+                        Read more here
                       </Link>
                     )}
                     {proj.link && (
@@ -324,6 +324,6 @@ export default function ProjectsPage() {
           );
         })}
       </div>
-    </>
+    </div>
   );
 }

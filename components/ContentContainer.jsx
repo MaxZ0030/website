@@ -18,9 +18,6 @@ export default function ContentContainer({ children }) {
   const router = useRouter();
   const isHome = pathname === "/";
 
-  // Project pages get a wider pane (thinner side margins). See .projects-scroll-pane.wide in globals.css
-  const wide = pathname.startsWith("/projects");
-
   // Fade-in state for the gray container used by every page EXCEPT home.
   const [visible, setVisible] = useState(false);
 
@@ -140,7 +137,7 @@ export default function ContentContainer({ children }) {
       )}
       style={{ zIndex: 1 }}
     >
-      <div ref={paneRef} className={cx("projects-scroll-pane", wide && "wide")}>
+      <div ref={paneRef} className="projects-scroll-pane">
         {/* The gray pane stays put. Only this wrapper fades. It remounts on every
             route change, which is what plays the fade-in for the new page. */}
         <div

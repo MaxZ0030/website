@@ -24,7 +24,8 @@ export const projects = [
     team: ["Max Zhou", "Moe Aguilar", "Autumn Chan", "Fay Li", "Ben Morris", "Max Zhang"],
     description:
       "A 15-minute multi-room mixed reality experience for Meta Quest 3, played across the ETC's third floor. Built for Jesse Schell of Schell Games.",
-    // image: "/assets/LiminalThumb.png", // TODO: add a thumbnail (or a `video`) for the card
+    video: "/assets/LiminalTrailer.mp4",
+    poster: "/assets/liminal/trailer-poster.jpg",
     category: "School Projects",
   },
   {

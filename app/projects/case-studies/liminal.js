@@ -1,5 +1,9 @@
 // Content for the Liminal case study page (/projects/liminal).
 // The page template lives in app/projects/[slug]/CaseStudy.js.
+//
+// Images live in public/assets/liminal/. Any block with type "image" or "images" shows up
+// in the article AND automatically joins the rolling carousel at the top of the page.
+// Use `short` for the carousel's shorter caption.
 
 export const liminal = {
   slug: "liminal",
@@ -7,61 +11,56 @@ export const liminal = {
   tagline:
     "A multi-room mixed reality experience where you play a field agent stabilizing two unstable rooms inside Carnegie Mellon's Entertainment Technology Center building.",
 
-  // ---------- VIDEO SLOT ----------
-  // Fill in ONE of these and the placeholder box turns into a player:
-  //   youtube: "https://www.youtube.com/embed/VIDEO_ID"
-  //   video:   "/assets/Liminal.mp4"   (file in public/assets)
+  // ---------- HEADER MEDIA ----------
+  // The trailer is the first slide of the carousel. (Or use `youtube: "https://www.youtube.com/embed/VIDEO_ID"`.)
   media: {
+    video: "/assets/LiminalTrailer.mp4",
+    poster: "/assets/liminal/trailer-poster.jpg",
     youtube: "",
-    video: "",
-    poster: "",
   },
 
-  // Small "at a glance" panel under the title (6 facts = 2 rows of 3)
+  // Small "at a glance" panel under the title
   facts: [
     { label: "Platform", value: "Meta Quest 3 (passthrough mixed reality)" },
     { label: "Engine", value: "Unity, C#" },
     { label: "Role", value: "Programmer, Producer" },
-    { label: "Timeline", value: "Spring 2026 semester (15 weeks)" },
-    { label: "Made at", value: "Carnegie Mellon Entertainment Technology Center" },
-    { label: "Client", value: "Jesse Schell, Schell Games" },
+    // `wide: true` makes a fact span the whole row instead of one third
+    { label: "Team", value: "Max Zhou, Moe Aguilar, Autumn Chan, Fay Li, Ben Morris, Max Zhang", wide: true },
   ],
 
-  // The 30-second version for a skimming reader
   summary:
-    "Liminal is a 15-minute, linear mixed reality experience for Meta Quest 3 that plays out across several real rooms on the third floor of the ETC building. A six-person team built it in one semester for Jesse Schell of Schell Games. The goal of the project was to discover whether or not multi-room mixed reality is viable with current technical limitations.",
+    "Liminal is a mixed reality multi-room experience developed by a 6 person team over the Spring 2026 semester at Carnegie Mellon's Entertainment Technology Center. The client, Jesse Schell of Schell Games, wanted a team to discover whether or not multi-room mixed reality is viable with current technology. Our primary deliverable was a 15 minute linear interactive experience, where the player moves through multiple physical rooms while interacting with both real and virtual elements.",
 
   // The three cards under the summary
-  highlightsHeading: "Under the hood",
+  highlightsHeading: "What I worked on",
   highlights: [
     {
       title: "Multiroom tracking",
-      text: "On its own, virtual content in mixed reality (MR) drifts up to about a foot and tens of degrees when guests leave and re-enter rooms. We built and compared two fixes: ArUco fiducial markers with OpenCV, and Meta spatial anchors.",
+      text: "On its own, virtual content in mixed reality (MR) drifts up to about a foot and tens of degrees when guests leave and re-enter rooms. I helped to build and compare two fixes: ArUco fiducial markers with OpenCV, and Meta spatial anchors.",
     },
     {
       title: "Custom occlusion",
-      text: "Passthrough video can't hide virtual objects behind real walls, and Meta's built-in tools don't cover multiple rooms. We built a passthrough shader and a doorway-and-stencil technique to overcome this.",
+      text: "Passthrough video can't hide virtual objects behind real walls, and Meta's built-in tools don't cover multiple rooms. I co-developed a passthrough shader and a doorway-and-stencil technique to overcome this.",
     },
     {
-      title: "Physical props to make virtual magic",
-      text: "Custom microcontrollers and sensors in 3D-printed housings sent input from a real clock, plant pot and painting frame back to the Quest to seamlessly blend two worlds.",
+      title: "Interactive Physical Props",
+      text: "I helped integrate custom microcontrollers and sensors into everyday objects, allowing guests to interact with virtual elements through a physical clock, plant pot, and painting frame.",
     },
   ],
-
-  // Optional bullets about what *I* personally built. Add as many as you like.
-  // The "My role" section only shows the list if it has items.
-  myRole: {
-    summary: "I was a programmer and producer on the six-person team.",
-    bullets: [
-      // "Example: Built the ... system that ...",
-    ],
-  },
 
   sections: [
     {
       id: "experience",
       heading: "The Experience",
       blocks: [
+        {
+          type: "image",
+          src: "/assets/liminal/experience-map.png",
+          dark: true, // shows the (transparent) map on a dark panel
+          alt: "An isometric map of the rooms and hallways that make up the experience",
+          caption: "A map of the experience.",
+          short: "A map of the experience",
+        },
         {
           type: "p",
           text: "Liminal takes place on the third floor of the ETC building. The guest is a newly hired field agent for an organization called LIMINAL, sent to investigate the disappearance of Jim, a student who pushed his mixed reality project, leaving two 'unstable' rooms behind. Guests put on a Meta Quest 3 headset in order to see the abnormalities in these 'unstable' rooms.",
@@ -74,37 +73,106 @@ export const liminal = {
           type: "p",
           text: "The story takes inspiration from online horror like the Backrooms and SCP. Through the headset the LIMINAL organization gives you, you can see an alternate dimension overlapping the ETC where a student is trapped, and interact with strange objects straddling both worlds. Setting it in the real building meant we never had to explain away where we were, or ask guests to ignore the other students in the hallways.",
         },
+
         { type: "h3", text: "The Rooms" },
-        {
-          type: "list",
-          items: [
-            { title: "Security Room.", text: "Sets up the story and gives the guest context and guidance." },
-            { title: "Painting Room.", text: "A physical frame sits behind a virtual wall, with a virtual painting aligned to a hole in the frame. The guest sticks their head through the painting and finds a 3D, physical version of it. Rearranging the physical pieces rearranges the virtual painting too, using a hidden camera." },
-            { title: "Clock and Plant Room.", text: "A virtual plant in a real pot is dead when you arrive. The guest rewinds time on a physical clock and watches the plant grow in reverse, physically waters it, then winds time forward again to watch it grow. A window is in the room in order to give the illusion that turning the clock actually makes time pass." },
-          ],
-        },
+
+        { type: "h4", text: "Security Room" },
         {
           type: "p",
-          text: "Hallways connect the rooms, and a live actor travels with the guest, which turned out to matter more than we expected (more on that below).",
+          text: "Sets up the story and gives the guest context and guidance.",
         },
+        {
+          type: "image",
+          src: "/assets/liminal/security-room.jpg",
+          alt: "Four virtual camera feeds hanging on a wall beside a stairwell, seen through the headset",
+          caption: "The security room as seen through the headset, with virtual camera feeds on the wall.",
+          short: "Security room: virtual camera feeds",
+        },
+
+        { type: "h4", text: "Painting Room" },
+        {
+          type: "p",
+          text: "A physical frame sits behind a virtual wall, with a virtual painting aligned to a hole in the frame. The guest sticks their head through the painting and finds a 3D, physical version of it. Rearranging the physical pieces rearranges the virtual painting too, using a hidden camera.",
+        },
+        {
+          type: "images",
+          items: [
+            {
+              src: "/assets/liminal/painting-room.jpg",
+              alt: "A wooden frame structure in a dark room with blue walls",
+              label: "In the real world",
+              short: "Painting room: the physical setup",
+            },
+            {
+              src: "/assets/liminal/painting-room-virtual.jpg",
+              alt: "The same room through the headset, with a virtual wall and a framed painting lit by a spotlight",
+              label: "Through the headset",
+              short: "Painting room through the headset",
+            },
+          ],
+          caption:
+            "The painting room as it exists in the real world (left) and through the headset (right), where a virtual wall and painting cover the physical frame.",
+        },
+
+        { type: "h4", text: "Clock and Plant Room" },
+        {
+          type: "p",
+          text: "A virtual plant in a real pot is dead when you arrive. The guest rewinds time on a physical clock and watches the plant grow in reverse, physically waters it, then winds time forward again to watch it grow. A window is in the room in order to give the illusion that turning the clock actually makes time pass.",
+        },
+        {
+          type: "images",
+          items: [
+            {
+              src: "/assets/liminal/clock-room-day.jpg",
+              alt: "The clock room with a glowing clock on the left, a potted plant on a table in the background and a virtual window showing daylight",
+              label: "Day",
+              short: "Clock room in daylight",
+            },
+            {
+              src: "/assets/liminal/clock-room-night.jpg",
+              alt: "The same room with the virtual window now showing a night scene",
+              label: "Night",
+              short: "Clock room at night",
+            },
+          ],
+          caption:
+            "The clock room at two different times. Note the plant in the background changing as the clock is turned, and the virtual window shifting from day (left) to night (right).",
+        },
+
       ],
     },
 
     {
       id: "tracking",
-      heading: "The Technical Challenge: Tracking Across Rooms",
+      heading: "Tracking Across Rooms",
       blocks: [
         {
           type: "p",
           text: "Mixed reality headsets use their internal cameras and motion sensor data to track their position and rotation. However, moving around introduces small errors that accumulate over time, a phenomenon known as drift. In a single room, headsets are able to reference visual landmarks, such as corners and edges, to fix these errors. However, as users move between rooms, these landmarks are no longer visible, causing the headset to try and establish new reference points. When users return to their original room, the headset may fail to realign its reference points, causing virtual objects to appear displaced or rotated in physical space.",
         },
         {
-          type: "p",
-          text: "Rather than attempt a general-purpose fix for AR drift, we focused on a scenario common in location-based entertainment: the developer also controls the environment. That let us embed ArUco markers throughout the space, at known positions outside doors and near points of interest, so that when the headset sees one it can quickly recalibrate against the room.",
+          type: "images",
+          carousel: false, // not in the rolling header
+          items: [
+            {
+              src: "/assets/liminal/drift-before.jpg",
+              alt: "A black virtual cube sitting on top of a white sheet on a carpeted floor",
+              label: "Before drift",
+              short: "Drift: before",
+            },
+            {
+              src: "/assets/liminal/drift-after.jpg",
+              alt: "The same black cube now sitting off to the side of the white sheet",
+              label: "After drift",
+              short: "Drift: after",
+            },
+          ],
+          caption:
+            "Drift in action. A virtual cube is placed on a white sheet. Before drift (left) it sits on the sheet, and after drift builds up (right) it has slid away from it.",
         },
         {
           type: "p",
-          text: "Our approach was to tie every virtual object to an anchor. Each object starts hidden. When its anchor is detected or loaded, we adjust the object's transform to keep a constant offset from the anchor, then show it. That means our Unity scene is really a set of independent pieces floating in space. Their relative positions in the editor are only approximate. We explored two kinds of anchor.",
+          text: "Our approach was to tie every virtual object to an anchor. Each virtual object starts hidden. When its anchor is detected or loaded, we adjust the object's transform to keep a constant offset from the anchor, then show it. That means our Unity scene is really a set of independent pieces floating in space, with their positions in the editor only approximated. We explored two kinds of anchors.",
         },
 
         { type: "h3", text: "Approach 1: fiducial markers (ArUco + OpenCV)" },
@@ -125,7 +193,7 @@ export const liminal = {
         { type: "h3", text: "Approach 2: Meta spatial anchors" },
         {
           type: "p",
-          text: "Spatial anchors are Meta's own system for connecting virtual content to physical points in space. While they're meant for single rooms, we found that they worked reasonably across several. We placed one spatial anchor on each marker and attached each virtual object to an anchor. Since the markers sit at known real-world locations, we could still measure distances from anchors to real objects. We noticed a few things with this approach:",
+          text: "Spatial anchors are Meta's own system for connecting virtual content to physical points in space. While they're meant for single rooms, we found that they worked reasonably well across several rooms. By placing anchors at predefined locations throughout the building, we could position virtual objects relative to physical reference points. We noticed a few things with this approach:",
         },
         {
           type: "list",
@@ -165,25 +233,31 @@ export const liminal = {
       blocks: [
         {
           type: "p",
-          text: "Occlusion means one object blocks another object from view. In mixed reality, virtual objects are drawn on top of the camera image, so a real wall can't hide a virtual object normally. Without a fix, this means that guests would be able to see every virtual object in the environment, including ones that are supposed to be in different rooms. In a similar manner, even the guest's own hand passing in front of a virtual object can break the illusion that something virtual is in a physical space.",
+          text: "Occlusion is when one object blocks another object from view. In mixed reality, virtual objects are drawn on top of the camera image, so a real wall can't hide a virtual object normally. Without a fix, this means that guests would be able to see every virtual object in the environment, including ones that are supposed to be in different rooms. In a similar manner, even the guest's own hand passing in front of a virtual object can break the illusion that something virtual is in a physical space.",
+        },
+        {
+          type: "image",
+          src: "/assets/liminal/occlusion-example.jpg",
+          carousel: false, // not in the rolling header
+          alt: "A virtual note reading \"Sprout needs 3 things: time, light, water\" drawn over the guest's real hand, with only a virtual hand outline appearing to touch it",
+          caption:
+            "Example of occlusion. The guest's physical hand seems to be reaching for the virtual note, but only the virtual hand is actually touching it. Normally, you would see your real hand on top of the note.",
         },
         {
           type: "p",
-          text: "Meta's room-scale and depth APIs handle part of this, but they don't extend to multiroom experiences. So we built our own.",
+          text: "Meta's room-scale and depth APIs can handle this on a smaller scale, but we built our own solutions to work at a multi-room scale:",
         },
         {
           type: "list",
           items: [
-            { title: "Passthrough shader.", text: "A simple shader that, when applied to a virtual object, shows the passthrough image in that spot. Placing planes of it where walls are cuts holes that real geometry would cover." },
-            { title: "The wall problem.", text: "Because different objects attach to different anchors that move independently, we couldn't model the wall between two doors as one plane. Any seam between anchors could open a gap you could see through." },
-            { title: "Doorways and stencils.", text: "Instead we only track the doorways and use stencils so virtual objects in a room are drawn only through the doorway. Very few physical walls have virtual counterparts, and most of the Unity scene is empty space." },
-            { title: "Stepping inside.", text: "Once a guest is in the room they're no longer looking through the doorway, so we model the room's bounds and switch the stencils off for that room. The switch needs to happen about 20 cm before they enter, or objects flicker." },
+            { title: "Occlusion shaders:", text: "We created a shader that displays camera passthrough instead of rendering a virtual surface. By placing planes with this material along physical walls, we could effectively hide virtual objects behind them." },
+            { title: "Doorway stencils:", text: "Since spatial anchors drift independently, modeling entire hallways could introduce visible gaps between them. Instead, we used stencils to make virtual objects inside a room visible only through its doorways, removing the need to model most of the building." },
+            { title: "Room detection:", text: "Once a guest entered a room, the doorway stencil was no longer needed. We modeled the bounds of each room and disabled its stencils when guests approached within 20 cm of entering, preventing virtual objects from flickering or disappearing during the transition." },
           ],
         },
-        { type: "h3", text: "Design around the error" },
         {
           type: "p",
-          text: "Occlusion can't be perfect, so we treated it as a design problem too. Three things decide how visible an error is: whether you can track the physical object at all, how big the virtual object is and how long it needs to be hidden, and the guest's line of sight. Errors only show when the line between the guest and the virtual object passes close to a boundary like a doorway.",
+          text: "Even with these solutions, we couldn't completely eliminate occlusion errors. However, we realized we could design the experience to account for this. For example, simply changing the direction a guest approaches could make occlusion mistakes significantly less noticeable.",
         },
         {
           type: "diagram",
@@ -217,21 +291,6 @@ export const liminal = {
         {
           type: "p",
           text: "The clock evolved from an earlier door-threshold demo. Precisely aligning a threshold was too fragile with the drift and alignment error described above, so we wanted a tactile interaction that didn't need that precision. That's a good example of the project's pattern: a tracking limitation changed a design decision, and the design ended up stronger.",
-        },
-      ],
-    },
-
-    {
-      id: "facilitation",
-      heading: "The live actor as a system",
-      blocks: [
-        {
-          type: "p",
-          text: "Liminal wasn't fully automated, and that was a deliberate choice. A live actor onboarded guests, explained the world, guided attention, filled the walking time between rooms, gave hints and triggered moments at the right time. After playtest feedback, the actor stayed with the guest rather than leaving early, because maintaining clarity and flow mattered more than the feeling of being alone.",
-        },
-        {
-          type: "p",
-          text: "Manual control was often more reliable and more believable than automation. The takeaway for us: if an experience includes live performance, design the performer as part of the system, with control, information and clear cue points.",
         },
       ],
     },
@@ -278,7 +337,7 @@ export const liminal = {
     },
   ],
 
-  // Shown right after the "Under the hood" cards. Not in the jump links.
+  // Shown right after "What I worked on". Just the numbers.
   outcome: {
     heading: "Outcome",
     stats: [
@@ -286,8 +345,13 @@ export const liminal = {
       { value: "1 ft → 2–3 in", label: "worst-case drift, before and after anchoring content" },
       { value: "Schell Games", label: "received the experience and techniques for future MR work" },
     ],
-    intro:
-      "Designed several interactions that blend physical and virtual elements where guests often couldn't tell which objects were real.",
+  },
+
+  // Shown near the bottom of the page, before the credits.
+  contributions: {
+    heading: "Personal Contributions",
+    // TODO: replace the XXX placeholders with what you personally did on Liminal
+    bullets: ["XXX", "XXX", "XXX"],
   },
 
   credits: [

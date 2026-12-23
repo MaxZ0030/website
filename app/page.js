@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { projects } from "./projects/projects-data";
 
@@ -12,8 +12,22 @@ const featuredProjects = projects
 
 function FeaturedCard({ project }) {
   const videoRef = useRef(null);
-  const play = () => videoRef.current?.play().catch(() => {});
-  const stop = () => videoRef.current?.pause();
+  const [playing, setPlaying] = useState(false);
+
+  const play = () => {
+    setPlaying(true);
+    videoRef.current?.play().catch(() => {});
+  };
+
+  // On mouse-out: pause, rewind, and bring the poster (the logo) back
+  const stop = () => {
+    setPlaying(false);
+    const video = videoRef.current;
+    if (video) {
+      video.pause();
+      video.currentTime = 0;
+    }
+  };
 
   const details = [project.engine, project.language].filter(Boolean).join(" · ");
 
@@ -26,17 +40,23 @@ function FeaturedCard({ project }) {
       onFocus={play}
       onBlur={stop}
     >
-      <div className="landing-card-media">
+      <div className={playing ? "landing-card-media playing" : "landing-card-media"}>
         {project.video ? (
-          <video
-            ref={videoRef}
-            src={`${project.video}#t=0.001`}
-            poster={project.poster}
-            muted
-            loop
-            playsInline
-            preload="metadata"
-          />
+          <>
+            <video
+              ref={videoRef}
+              // With a poster we don't need the #t trick for showing a first frame
+              src={project.poster ? project.video : `${project.video}#t=0.001`}
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
+            {/* The poster is drawn as its own image on top, so it always shows when the video isn't playing */}
+            {project.poster && (
+              <img src={project.poster} alt="" className="landing-card-poster" />
+            )}
+          </>
         ) : project.image ? (
           <img src={project.image} alt={project.title} loading="lazy" />
         ) : (
@@ -51,7 +71,7 @@ function FeaturedCard({ project }) {
         {details && <p className="landing-card-details">{details}</p>}
         <p className="landing-card-desc">{project.description}</p>
         <span className="landing-card-more">
-          {project.slug ? "Read the case study" : "View project"}
+          {project.slug ? "Read more here" : "View project"}
         </span>
       </div>
     </Link>
