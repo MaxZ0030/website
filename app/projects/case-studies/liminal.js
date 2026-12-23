@@ -35,6 +35,10 @@ export const liminal = {
   highlightsHeading: "What I worked on",
   highlights: [
     {
+      title: "Interactive Physical Props",
+      text: "I helped integrate custom microcontrollers and sensors into everyday objects, allowing guests to interact with virtual elements through a physical clock, plant pot, and painting frame.",
+    },
+    {
       title: "Multiroom tracking",
       text: "On its own, virtual content in mixed reality (MR) drifts up to about a foot and tens of degrees when guests leave and re-enter rooms. I helped to build and compare two fixes: ArUco fiducial markers with OpenCV, and Meta spatial anchors.",
     },
@@ -42,16 +46,12 @@ export const liminal = {
       title: "Custom occlusion",
       text: "Passthrough video can't hide virtual objects behind real walls, and Meta's built-in tools don't cover multiple rooms. I co-developed a passthrough shader and a doorway-and-stencil technique to overcome this.",
     },
-    {
-      title: "Interactive Physical Props",
-      text: "I helped integrate custom microcontrollers and sensors into everyday objects, allowing guests to interact with virtual elements through a physical clock, plant pot, and painting frame.",
-    },
   ],
 
   sections: [
     {
       id: "experience",
-      heading: "The Experience",
+      heading: "The Experience and its Physical Props",
       blocks: [
         {
           type: "image",
@@ -69,17 +69,12 @@ export const liminal = {
           type: "p",
           text: "The guest's job is to investigate those rooms, stabilize the abnormalities and bring Jim back, accomplishing this by physically walking between real rooms while interacting with a mix of real and virtual objects.",
         },
-        {
-          type: "p",
-          text: "The story takes inspiration from online horror like the Backrooms and SCP. Through the headset the LIMINAL organization gives you, you can see an alternate dimension overlapping the ETC where a student is trapped, and interact with strange objects straddling both worlds. Setting it in the real building meant we never had to explain away where we were, or ask guests to ignore the other students in the hallways.",
-        },
-
         { type: "h3", text: "The Rooms" },
 
         { type: "h4", text: "Security Room" },
         {
           type: "p",
-          text: "Sets up the story and gives the guest context and guidance.",
+          text: "Sets up the story and gives the guest context and guidance. As the story progresses, the Security room's video feeds change.",
         },
         {
           type: "image",
@@ -92,7 +87,7 @@ export const liminal = {
         { type: "h4", text: "Painting Room" },
         {
           type: "p",
-          text: "A physical frame sits behind a virtual wall, with a virtual painting aligned to a hole in the frame. The guest sticks their head through the painting and finds a 3D, physical version of it. Rearranging the physical pieces rearranges the virtual painting too, using a hidden camera.",
+          text: "A physical frame sits behind a virtual wall, with a virtual painting aligned to a hole in the frame. The guest sticks their head through the painting and finds a 3D, physical version of it. Rearranging the physical pieces rearranges the virtual painting too, using a hidden camera that's connected via Raspberry Pi to the Meta Quest 3.",
         },
         {
           type: "images",
@@ -113,11 +108,31 @@ export const liminal = {
           caption:
             "The painting room as it exists in the real world (left) and through the headset (right), where a virtual wall and painting cover the physical frame.",
         },
+        {
+          type: "images",
+          carousel: false,
+          ratio: "3 / 2",
+          items: [
+            {
+              video: "/assets/liminal/painting-room-demo.mp4",
+              poster: "/assets/liminal/painting-room-demo.jpg",
+              alt: "First-person view of reaching through the painting and rearranging the pieces behind it",
+              label: "In action",
+            },
+            {
+              src: "/assets/liminal/frame-internals.jpg",
+              alt: "A Raspberry Pi and a webcam mounted inside the painting frame",
+              label: "Inside the frame",
+            },
+          ],
+          caption:
+            "Reaching through the painting and rearranging the pieces (left), and what's hidden inside the frame (right): a camera connected to a Raspberry Pi.",
+        },
 
         { type: "h4", text: "Clock and Plant Room" },
         {
           type: "p",
-          text: "A virtual plant in a real pot is dead when you arrive. The guest rewinds time on a physical clock and watches the plant grow in reverse, physically waters it, then winds time forward again to watch it grow. A window is in the room in order to give the illusion that turning the clock actually makes time pass.",
+          text: "A virtual plant in a real pot is dead when you arrive. The guest rewinds time on a custom made physical clock and watches the plant grow in reverse, physically waters it, then winds time forward again to watch it grow. A window is in the room in order to give the illusion that turning the clock actually makes time pass. Microcontrollers in both the clock and the pot talk to the Meta Quest 3 headset to let us know when interactions between the guests and physical objects occur.",
         },
         {
           type: "images",
@@ -137,6 +152,31 @@ export const liminal = {
           ],
           caption:
             "The clock room at two different times. Note the plant in the background changing as the clock is turned, and the virtual window shifting from day (left) to night (right).",
+        },
+        {
+          type: "images",
+          carousel: false,
+          ratio: "3 / 2",
+          items: [
+            {
+              video: "/assets/liminal/clock-room-demo.mp4",
+              poster: "/assets/liminal/clock-room-demo.jpg",
+              alt: "First-person view of turning the hands of the physical clock",
+              label: "In action",
+            },
+            {
+              src: "/assets/liminal/clock-internals.jpg",
+              alt: "Inside the clock: gears and a frame beside a microcontroller and a Phidgets VINT hub",
+              label: "Inside the clock",
+            },
+            {
+              src: "/assets/liminal/pot-internals.jpg",
+              alt: "The plant pot's electronics: a microcontroller board and sensor beside a black 3D-printed housing",
+              label: "Inside the pot",
+            },
+          ],
+          caption:
+            "Turning the clock's hands (left), and the custom electronics inside the clock (middle) and the plant pot (right). Microcontrollers in each tell the headset when a guest interacts with them.",
         },
 
       ],
@@ -268,73 +308,6 @@ export const liminal = {
       ],
     },
 
-    {
-      id: "interactions",
-      heading: "Physical props and interactions",
-      blocks: [
-        {
-          type: "p",
-          text: "The strongest interactions made the physical and virtual layers depend on each other. The painting frame and its pieces, the clock, and the plant pot weren't just decoration. Sensors and custom microcontrollers with 3D-printed housings sent their state back to the Quest experience, which responded in the virtual world.",
-        },
-        {
-          type: "list",
-          items: [
-            { title: "Spatial interactions.", text: "Entering spaces, like leaning into the painting to cross a threshold." },
-            { title: "Physical control interactions.", text: "The clock and pot change time, and sensors map to inputs." },
-            { title: "Mixed interactions.", text: "A feedback loop where a physical action changes the virtual world, which then reacts back to the player." },
-          ],
-        },
-        {
-          type: "p",
-          text: "Changing the physical world also changed the virtual one: the pieces in the virtual painting mirrored their physical counterparts, and the plant responded to both the clock hands and the watering. We also built a virtual pot that matches the real one, which lets the Quest relight the real object, and combined it with a blend of physical and virtual lighting. It often worked well enough that guests couldn't tell what was real and what was virtual, and some were surprised to learn certain objects were physical.",
-        },
-        {
-          type: "p",
-          text: "The clock evolved from an earlier door-threshold demo. Precisely aligning a threshold was too fragile with the drift and alignment error described above, so we wanted a tactile interaction that didn't need that precision. That's a good example of the project's pattern: a tracking limitation changed a design decision, and the design ended up stronger.",
-        },
-      ],
-    },
-
-    {
-      id: "process",
-      heading: "Process: from tech demo to experience",
-      blocks: [
-        {
-          type: "p",
-          text: "In the first half of the semester we explored the technology without a clear picture of the experience, and the result felt like a collection of prototypes. After halves we reframed the question from \"can we do multiroom?\" to \"what does multiroom do for the player?\" That pivot turned the rooms into one journey, and we adapted the story to the real ETC building instead of forcing a fictional museum onto it. Early on it was a backroom museum. Later it became about a missing student's project, with real glitches, deadlines and unfinished work as part of the world.",
-        },
-        {
-          type: "two-col",
-          left: {
-            title: "What went well",
-            items: [
-              "A working multiroom MR system, stable enough for a continuous experience",
-              "The post-halves pivot that connected the rooms into one story",
-              "Story matched to the real physical space",
-              "Playtesting that simplified interactions and clarified goals",
-            ],
-          },
-          right: {
-            title: "What I'd change",
-            items: [
-              "Find design clarity earlier, so less early tech exploration was thrown away",
-              "Narrow the scope sooner so fewer interactions needed polish",
-              "Add more to do during long walks between rooms",
-              "Some interactions we cut (like the door threshold) were good ideas that our tech couldn't support reliably",
-            ],
-          },
-        },
-        { type: "h3", text: "What I took away" },
-        {
-          type: "list",
-          items: [
-            { title: "Tech needs context.", text: "Multiroom only became meaningful once it served a story." },
-            { title: "Constraints are design inputs.", text: "Drift and occlusion shaped what we built, and designing around them beat fighting them." },
-            { title: "Stability beats complexity.", text: "Small inconsistencies break immersion, so simple, forgiving interactions won over fragile, impressive ones." },
-          ],
-        },
-      ],
-    },
   ],
 
   // Shown right after "What I worked on". Just the numbers.
@@ -345,13 +318,6 @@ export const liminal = {
       { value: "1 ft → 2–3 in", label: "worst-case drift, before and after anchoring content" },
       { value: "Schell Games", label: "received the experience and techniques for future MR work" },
     ],
-  },
-
-  // Shown near the bottom of the page, before the credits.
-  contributions: {
-    heading: "Personal Contributions",
-    // TODO: replace the XXX placeholders with what you personally did on Liminal
-    bullets: ["XXX", "XXX", "XXX"],
   },
 
   credits: [

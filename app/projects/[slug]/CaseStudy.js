@@ -1,5 +1,6 @@
 import Link from "next/link";
 import MediaCarousel from "./MediaCarousel";
+import ImageLightbox from "./ImageLightbox";
 
 const toArray = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
 
@@ -50,7 +51,7 @@ function collectSlides(study) {
         });
       }
       if (block.type === "images" && block.carousel !== false) {
-        block.items.forEach((item) =>
+        block.items.filter((item) => item.src).forEach((item) =>
           slides.push({
             type: "image",
             src: item.src,
@@ -142,14 +143,33 @@ function Block({ block }) {
         </figure>
       );
 
-    // Two (or more) pictures side by side, e.g. before / after
+    // Two or more pictures side by side, e.g. before / after.
+    // An item can be a still (`src`) or a looping muted clip (`video` + `poster`).
+    // `ratio` (e.g. "3 / 2") crops every tile to the same shape; click a tile to see it uncropped.
     case "images":
       return (
         <figure className="cs-figure">
-          <div className="cs-pair">
+          <div
+            className={block.ratio ? "cs-pair cs-pair-fixed" : "cs-pair"}
+            style={block.ratio ? { "--pair-ratio": block.ratio } : undefined}
+          >
             {block.items.map((item) => (
-              <div key={item.src} className="cs-pair-item">
-                <img src={item.src} alt={item.alt || ""} className="cs-photo" />
+              <div key={item.src || item.video} className="cs-pair-item">
+                {item.video ? (
+                  <video
+                    src={item.video}
+                    poster={item.poster}
+                    className="cs-photo cs-clip"
+                    aria-label={item.alt || ""}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="metadata"
+                  />
+                ) : (
+                  <img src={item.src} alt={item.alt || ""} className="cs-photo" />
+                )}
                 {item.label && <span className="cs-pair-label">{item.label}</span>}
               </div>
             ))}
@@ -337,6 +357,8 @@ export default function CaseStudy({ study, project }) {
           </dl>
         </section>
       )}
+
+      <ImageLightbox />
 
       <footer className="cs-footer">
         <Link href="/projects" className="landing-btn-outline">

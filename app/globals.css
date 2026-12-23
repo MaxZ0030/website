@@ -1860,3 +1860,98 @@ body {
 .landing-card-media.playing .landing-card-poster {
   opacity: 0;
 }
+
+/* ---------- Case study: same-size tiles and looping clips ---------- */
+.cs-pair-fixed .cs-photo {
+  aspect-ratio: var(--pair-ratio, 3 / 2);
+  object-fit: cover;
+  background: #000;
+}
+
+/* ---------- Click-to-enlarge pictures ---------- */
+.case-study img.cs-photo,
+.case-study video.cs-clip,
+.case-study img.cs-slide-img {
+  cursor: zoom-in;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 4rem;
+  background: rgba(8, 4, 14, 0.93);
+  animation: lightbox-in 0.2s ease;
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.lightbox-figure {
+  margin: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: default;
+}
+
+.lightbox-figure img,
+.lightbox-figure video {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 11rem);
+  border-radius: 8px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+.lightbox-figure figcaption {
+  max-width: 60rem;
+  color: #d8d8e8;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: rgba(61, 255, 160, 0.35);
+}
+
+/* reuse the carousel button look; keep them visible and pinned to the screen edges */
+.lightbox-nav {
+  opacity: 0.85;
+}
+
+.lightbox-prev {
+  left: 1rem;
+}
+
+.lightbox-next {
+  right: 1rem;
+}
+
+@media (max-width: 700px) {
+  .lightbox {
+    padding: 3.5rem 0.75rem;
+  }
+}
